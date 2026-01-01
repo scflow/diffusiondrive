@@ -1,0 +1,88 @@
+import math
+import torch
+
+DATA_ROOT = r"/home/one/src/diffusiondrive/nuscenes-mini"
+MAP_NAME = "singapore-onenorth"
+
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+TRAJ_LEN = 80
+MAX_LANES = 24
+POINTS_PER_LANE = 20
+NUM_OBS = 3
+OBS_DIM = 4
+LANE_WIDTH = 3.6
+
+D_MODEL = 192
+N_HEAD = 4
+N_LAYERS = 3
+
+BATCH_SIZE = 32
+N_STEPS = 800
+LR = 1e-4
+LOG_EVERY = 50
+SAVE_EVERY = 200
+CKPT_DIR = "checkpoints"
+CKPT_NAME = "diffusiondrive_advanced"
+RESUME_PATH = ""
+DATA_MODE = "nuscenes"
+NUSC_VERSION = "v1.0-mini"
+NUSC_STRIDE = 1
+BASE_DT = 0.05
+DT = BASE_DT * NUSC_STRIDE
+WHEELBASE = 2.7
+SAFE_RADIUS = 2.0
+MAX_STEER = math.radians(35.0)
+MAX_STEER_RATE = math.radians(30.0)
+MAX_SPEED = 15.0
+MAX_ACCEL = 4.0
+MAX_ACCEL_CMD = 3.0
+MAX_STEER_CMD = math.radians(35.0)
+MAX_STEER_RATE_CMD = math.radians(25.0)
+TARGET_SPEED = 8.0
+
+W_RECON = 10.0
+W_SMOOTH = 1.0
+W_OBS = 0.5
+W_BICYCLE = 0.2
+W_LANE = 0.5
+W_CTRL = 0.0
+
+DIFFUSION_STEPS = 100
+SAMPLE_START_STEP = 50
+ANCHOR_GUIDANCE = 0.05
+NORM_SCALE = 80.0
+ANCHOR_MODE = "hybrid"
+KMEANS_ANCHOR_PATH = "checkpoints/anchors_kmeans.npy"
+KMEANS_K = 64
+KMEANS_MAX_ITERS = 50
+GUIDANCE_ON = True
+GUIDANCE_SCALE = 30.0
+GUIDANCE_SIGMA = 1.5
+VIRTUAL_OBS_ON = True
+VIRTUAL_OBS_X = 20.0
+VIRTUAL_OBS_Y = 0.0
+VIRTUAL_OBS_USE_ANCHOR = True
+VIRTUAL_OBS_IDX = 12
+EVAL_CKPT = ""
+EVAL_USE_GT_INIT = True
+
+USE_CACHE = True
+CACHE_PATH = "checkpoints/dataset_cache.npz"
+CACHE_SAMPLES = 2000
+CACHE_VERSION = 7
+CACHE_BUILD_WORKERS = 16
+NUM_WORKERS = 16
+USE_TENSORBOARD = True
+TB_LOGDIR = "checkpoints/tb"
+MAX_EPOCHS = 50
+VAL_SPLIT = 0.1
+ACCUMULATE_GRAD = 1
+GRAD_CLIP = 1.0
+LOSS_WARMUP_STEPS = 200
+PRECISION = "32-true"
+ANOMALY_DETECT = False
+SANITY_CHECK = True
+LOOKAHEAD_BASE = 3.0
+LOOKAHEAD_GAIN = 0.5
+SPEED_KP = 1.0
